@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Réservation - CréaServices</title>
+    <link rel="stylesheet" href="style 1.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">🎬 Impact Visuel</div>
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="reservation.html" class="active">Réservation</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <!-- Formulaire de réservation -->
+        <div class="form-card">
+            <h1>Réservez votre projet</h1>
+            <div class="subtitle">Montage vidéo · Design · Photo · Studio</div>
+
+            <form id="reservationForm">
+                <div class="row">
+                    <div class="form-group">
+                        <label for="nom">Nom complet </label>
+                        <input type="text" id="nom" name="nom" required placeholder="Votre nom">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email </label>
+                        <input type="email" id="email" name="email" required placeholder="exemple@email.com">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="telephone">Téléphone </label>
+                        <input type="tel" id="telephone" name="telephone" required placeholder="+243 123 456 789">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service </label>
+                        <select id="service" name="service" required>
+                            <option value="">-- Choisissez --</option>
+                            <option value="Montage vidéo">Montage vidéo</option>
+                            <option value="Design graphique">Design graphique</option>
+                            <option value="Prise de photo">Prise de photo</option>
+                            <option value="Studio photo">Studio photo</option>
+                            <option value="Studio vidéo">Studio vidéo</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="date">Date souhaitée </label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="heure">Heure (optionnel)</label>
+                        <input type="time" id="heure" name="heure">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Décrivez votre projet </label>
+                    <textarea id="description" name="description" required rows="3" placeholder="Dites-nous tout : durée, style, besoins spécifiques..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="montant_total">Montant total estimé (Fc $, ) </label>
+                    <input type="number" id="montant_total" name="montant_total" required min="0" step="any" placeholder="Ex: 200">
+                </div>
+
+                <!-- Section paiement mobile -->
+                <div class="payment-info">
+                    <h3>💰 Paiement par mobile money (M-Pesa / AirtelMoney)</h3>
+                    <div class="form-group">
+                        <label for="mobile_money">Votre numéro M-Pesa / AirtelMoney </label>
+                        <label for="mobile_money">+243 817705741</label>
+                        
+                    </div>
+                    <div class="payment-detail">
+                        <span>Total de la prestation :</span>
+                        <span id="total_display">0</span>
+                    </div>
+                    <div class="payment-detail">
+                        <span>Acompte demandé (50%) :</span>
+                        <span id="acompte_display">0</span>
+                    </div>
+                    <div class="payment-detail total-amount">
+                        <span>💰 À payer maintenant :</span>
+                        <span id="a_payer_display">0</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">📲 Envoyer la demande sur WhatsApp</button>
+            </form>
+
+            <div class="note">
+                <i>📱</i> Après avoir cliqué, vous serez redirigé vers WhatsApp. Envoyez le message pour que votre demande nous parvienne. Nous vous répondrons rapidement avec les instructions de paiement.
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 impactvisuel - Tous droits réservés.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Éléments du DOM
+        const montantInput = document.getElementById('montant_total');
+        const totalDisplay = document.getElementById('total_display');
+        const acompteDisplay = document.getElementById('acompte_display');
+        const aPayerDisplay = document.getElementById('a_payer_display');
+        const form = document.getElementById('reservationForm');
+
+        // Met à jour l'affichage des montants
+        function updateMontants() {
+            let total = parseFloat(montantInput.value) || 0;
+            total = Math.max(0, total);
+            const acompte = total * 0.5;
+
+            totalDisplay.textContent = total.toFixed(2);
+            acompteDisplay.textContent = acompte.toFixed(2);
+            aPayerDisplay.textContent = acompte.toFixed(2);
+        }
+
+        montantInput.addEventListener('input', updateMontants);
+        updateMontants(); // Initialisation
+
+        // Gestion de l'envoi
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Récupération des valeurs
+            const nom = document.getElementById('nom').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const telephone = document.getElementById('telephone').value.trim();
+            const service = document.getElementById('service').value;
+            const date = document.getElementById('date').value;
+            const heure = document.getElementById('heure').value;
+            const description = document.getElementById('description').value.trim();
+            const montantTotal = parseFloat(montantInput.value) || 0;
+            const mobileMoney = document.getElementById('mobile_money').value.trim();
+
+            // Validation simple
+            if (!nom || !email || !telephone || !service || !date || !description || !montantTotal || !mobileMoney) {
+                alert('Veuillez remplir tous les champs obligatoires.');
+                return;
+            }
+
+            const acompte = (montantTotal * 0.5).toFixed(2);
+
+            // Construction du message WhatsApp
+            let message = `*Nouvelle demande de service créatif*%0A%0A`;
+            message += `👤 *Nom* : ${nom}%0A`;
+            message += `📧 *Email* : ${email}%0A`;
+            message += `📞 *Téléphone* : ${telephone}%0A`;
+            message += `🎨 *Service* : ${service}%0A`;
+            message += `📅 *Date souhaitée* : ${date}%0A`;
+            if (heure) message += `⏰ *Heure* : ${heure}%0A`;
+            message += `📝 *Description* : ${description}%0A`;
+            message += `💰 *Montant total* : ${montantTotal.toFixed(2)}%0A`;
+            message += `💳 *Numéro Mobile Money* : ${mobileMoney}%0A`;
+            message += `💵 *Acompte de 50% à payer* : ${acompte}%0A%0A`;
+            message += `*Veuillez nous contacter pour confirmer la réservation.*`;
+
+            // REMPLACEZ CE NUMÉRO PAR LE VÔTRE (format international sans +)
+            const numeroWhatsApp = '243812345678'; // Exemple RDC
+
+            // Ouvrir WhatsApp
+            const url = `https://wa.me/${numeroWhatsApp}?text=${message}`;
+            window.open(url, '_blank');
+        });
+    </script>
+</body>
+</html>
